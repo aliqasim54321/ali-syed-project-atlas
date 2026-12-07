@@ -71,7 +71,7 @@ function Portfolio() {
     <main id="main">
       <section id="home" className="hero section-shell">
         <div className="hero-copy"><div className="status-chip"><span className="status-dot" /> CYBERSECURITY OPERATIONS</div>
-          <p className="hero-greeting">Hi, I’m Ali.</p><h1>Ali Qasim<br />Khundmiri <span className="text-primary">Syed<span className="name-dot">.</span></span></h1>
+          <p className="hero-greeting">Hi, I’m Ali.</p><h1>Ali Qasim<br />Khundmiri <span className="text-primary">Syed<span className="name-dot"></span></span></h1>
           <div className="hero-title">Cybersecurity Operations Analyst <span>/</span> SOC Analyst</div>
           <p className="hero-description">Turning signals into insight.<br />Focused on threat detection, incident response, and building a more secure digital world.</p>
           <div className="hero-actions"><ResumeLink>Download Resume</ResumeLink><a href="#projects" className="button button-outline">View Projects <ArrowUpRight size={17} /></a></div>
