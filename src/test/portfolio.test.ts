@@ -20,7 +20,10 @@ describe('Project repositories', () => {
   it('links the vulnerability management project to its published repository', () => {
     expect(projects.find(p => p.title === 'Azure Vulnerability Management & Remediation')?.repo).toBe('https://github.com/aliqasim54321/Linux-auth-unauth-scan');
   });
-  it('keeps a project without a published repository unlinked', () => {
-    expect(projects.find(p => p.title === 'Azure Cloud Security Posture & Identity Controls')?.repo).toBeUndefined();
+  it('links the identity governance project to its published repository', () => {
+    expect(projects.find(p => p.title === 'Azure Cloud Security Posture & Identity Controls')?.repo).toBe('https://github.com/aliqasim54321/Entra-ID-Enterprise-Apps-Access-Reviews-Offboarding');
+  });
+  it('publishes a repository for every listed project', () => {
+    expect(projects.filter(p => p.repo?.startsWith('https://github.com/aliqasim54321/')).length).toBe(4);
   });
 });
