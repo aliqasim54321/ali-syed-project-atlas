@@ -27,23 +27,6 @@ const skills = [
   { icon: Network, name: 'Networking & Security', items: ['TCP/IP', 'DNS', 'HTTP/HTTPS', 'Wireshark', 'Zeek', 'Cisco ASA', 'Palo Alto', 'IDS/IPS', 'AWS GuardDuty', 'Defender for Cloud'] },
   { icon: Code2, name: 'Scripting & Automation', items: ['Python', 'PowerShell', 'Bash', 'Azure Logic Apps', 'Jira / ServiceNow', 'Microsoft Security Copilot'] },
 ];
-type Project = {
-  icon: typeof Bot;
-  category: string;
-  title: string;
-  description: string;
-  tags: string[];
-  details: string[];
-  repo?: string;
-};
-
-const projects: Project[] = [
-  { icon: Bot, category: 'SECURITY AUTOMATION', title: 'AI-Assisted SOC Agent', description: 'An AI-assisted threat-hunting and endpoint remediation workflow with analyst approval built in.', tags: ['Python', 'KQL', 'MDE API', 'MITRE ATT&CK'], repo: 'https://github.com/aliqasim54321/Agentic-Ai-Soc-Agent', details: ['Converts natural-language questions into KQL hunting queries.', 'Maps findings to MITRE ATT&CK, extracts IOCs and assigns confidence scores.', 'Isolates endpoints through the Microsoft Defender for Endpoint API only after analyst approval.'] },
-  { icon: ShieldCheck, category: 'VULNERABILITY MANAGEMENT', title: 'Azure Vulnerability Management & Remediation', description: 'Authenticated and unauthenticated assessments across Windows and Linux assets in an Azure lab.', tags: ['Azure', 'Tenable.io', 'Nessus', 'CVE/CVSS'], repo: 'https://github.com/aliqasim54321/Linux-auth-unauth-scan', details: ['Built an Azure-based lab of Windows and Linux assets.', 'Ran authenticated and unauthenticated Tenable.io / Nessus scans.', 'Validated remediation: critical vulnerabilities reduced by 100%, high by 90% and medium by 76%.'] },
-  { icon: Crosshair, category: 'THREAT HUNTING', title: 'Endpoint Threat Hunting – Azuki & Slflare', description: 'Attack analysis using Microsoft Defender Advanced Hunting and KQL across endpoint telemetry.', tags: ['Defender XDR', 'KQL', 'MITRE ATT&CK'], repo: 'https://github.com/aliqasim54321/threat-Hunt---2-entry-point-Azuki-', details: ['Correlated logon, process, network and registry telemetry.', 'Traced persistence, discovery, command-and-control and exfiltration activity.', 'Identified log-clearing activity and documented the attack chain.'] },
-  { icon: Fingerprint, category: 'CLOUD & IDENTITY SECURITY', title: 'Azure Cloud Security Posture & Identity Controls', description: 'Assessment of Azure security configuration, identity access controls and encryption practices.', tags: ['Azure', 'Entra ID', 'Conditional Access', 'RBAC'], details: ['Assessed Azure security configuration and identity access controls.', 'Reviewed encryption practices across the environment.', 'Documented findings and partnered with technical teams on remediation.'] },
-];
-
 function SectionHeading({ number, label, title, text }: { number: string; label: string; title: string; text?: string }) {
   return <div className="section-heading"><div className="eyebrow"><span>{number}</span><span className="eyebrow-line" />{label}</div><h2>{title}</h2>{text && <p>{text}</p>}</div>;
 }
