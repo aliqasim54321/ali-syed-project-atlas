@@ -4,7 +4,7 @@ export const profile = {
   name: 'Ali Qasim Khundmiri Syed',
   email: 'aliqasimkhundmirisyed@gmail.com',
   github: 'https://github.com/aliqasim54321',
-  linkedin: 'https://www.linkedin.com/in/aliqasim54321/',
+  linkedin: 'https://www.linkedin.com/in/aliqasimcyber/',
 };
 
 export const aboutParagraphs = [
