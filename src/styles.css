@@ -298,8 +298,8 @@ h3 { font-size: 13px; font-weight: 500; line-height: 1.5; }
 .project-card h3 { margin-top: 10px; font-size: 19px; letter-spacing: -.35px; }
 .project-card > p { color: var(--muted-foreground); font-size: 12px; line-height: 1.8; margin: 13px 0 20px; flex-grow: 1; }
 .project-card-bottom { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 18px; margin-top: 24px; }
-.project-card-bottom > button { display: flex; gap: 9px; align-items: center; font-size: 11px; }
-.project-card-bottom > button:hover { color: var(--primary); }
+.project-card-bottom > button, .project-card-bottom > a { display: flex; gap: 9px; align-items: center; font-size: 11px; }
+.project-card-bottom > button:hover, .project-card-bottom > a:hover { color: var(--primary); }
 .repo-button { color: var(--muted-foreground); }
 .projects-note { margin-top: 21px; color: var(--muted-foreground); font-size: 9px; line-height: 1.7; }
 .education-grid { margin-top: 35px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
@@ -339,6 +339,7 @@ h3 { font-size: 13px; font-weight: 500; line-height: 1.5; }
 .portfolio-dialog h2 { font-size: 24px; }.portfolio-dialog h4 { font-size: 12px; margin-top: 10px; }.portfolio-dialog ul { display: flex; flex-direction: column; gap: 15px; font-size: 12px; color: var(--muted-foreground); }.portfolio-dialog li { display: flex; gap: 9px; align-items: flex-start; }.portfolio-dialog li svg { flex-shrink: 0; color: var(--primary); margin-top: 2px; }
 .dialog-disclaimer { font-family: var(--font-mono); color: var(--primary); font-size: 8px; letter-spacing: .7px; border: 1px dashed var(--border); padding: 10px; line-height: 1.7; }
 .repo-pending { border-top: 1px solid var(--border); padding-top: 15px; color: var(--muted-foreground); display: flex; gap: 10px; font-size: 11px; }
+.repo-link { border-top: 1px solid var(--border); padding-top: 15px; margin-top: 18px; color: var(--primary); display: inline-flex; align-items: center; gap: 10px; font-size: 11px; }
 .skip-link { position: fixed; top: -80px; left: 20px; z-index: 80; padding: 12px; background: var(--primary); color: var(--primary-foreground); border-radius: 5px; }.skip-link:focus { top: 10px; }
 @media (max-width: 1000px) { .desktop-nav { gap: 17px; }.hero-title { font-size: 10px; }.hero { min-height: 650px; }.badge-detect { right: 0; }.about-layout { gap: 45px; }.contact-layout { gap: 45px; } }
 @media (max-width: 760px) {

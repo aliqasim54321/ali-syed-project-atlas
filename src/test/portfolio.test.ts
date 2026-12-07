@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { prepareMessage, profile } from '@/lib/portfolio';
+import { prepareMessage, profile, projects } from '@/lib/portfolio';
 
 describe('Portfolio contact', () => {
   it('addresses drafts to the email supplied by the owner', () => {
@@ -7,5 +7,20 @@ describe('Portfolio contact', () => {
   });
   it('includes each visitor field in a readable draft without losing message lines', () => {
     expect(prepareMessage({ name: ' Jane Smith ', email: ' jane@example.com ', subject: ' Opportunity ', message: ' Hello Ali,\nLet’s connect. ' })).toBe('Name: Jane Smith\nEmail: jane@example.com\nSubject: Opportunity\n\nHello Ali,\nLet’s connect.');
+  });
+});
+
+describe('Project repositories', () => {
+  it('links the AI-Assisted SOC Agent to its published repository', () => {
+    expect(projects.find(p => p.title === 'AI-Assisted SOC Agent')?.repo).toBe('https://github.com/aliqasim54321/Agentic-Ai-Soc-Agent');
+  });
+  it('links the threat hunting project to its published repository', () => {
+    expect(projects.find(p => p.title === 'Endpoint Threat Hunting – Azuki & Slflare')?.repo).toBe('https://github.com/aliqasim54321/threat-Hunt---2-entry-point-Azuki-');
+  });
+  it('links the vulnerability management project to its published repository', () => {
+    expect(projects.find(p => p.title === 'Azure Vulnerability Management & Remediation')?.repo).toBe('https://github.com/aliqasim54321/Linux-auth-unauth-scan');
+  });
+  it('keeps a project without a published repository unlinked', () => {
+    expect(projects.find(p => p.title === 'Azure Cloud Security Posture & Identity Controls')?.repo).toBeUndefined();
   });
 });
