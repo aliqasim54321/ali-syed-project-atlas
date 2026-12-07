@@ -349,3 +349,7 @@ h3 { font-size: 13px; font-weight: 500; line-height: 1.5; }
 }
 @media (max-width: 390px) { .skills-grid { grid-template-columns: 1fr; }.scripting-card { flex-wrap: wrap; }.form-row { grid-template-columns: 1fr; }.hero-title span { margin-inline: 4px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *:before, *:after { animation: none !important; transition: none !important; } }
+
+.experience-list { list-style: none; padding: 0; margin: 1.25rem 0; display: grid; gap: 0.65rem; text-align: left; }
+.experience-list li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.5rem; color: var(--muted-foreground); line-height: 1.6; }
+.experience-list li svg { margin-top: 0.3rem; color: var(--primary); }

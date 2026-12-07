@@ -3,4 +3,5 @@
 - [x] Add sample resume download and static hosting instructions.
 - [x] Check desktop, mobile, navigation and downloads.
 - [x] Connect the supplied email and GitHub profile.
-- [ ] Real profile photo, resume, employment details and specific repository URLs await the owner’s files and information.
+- [x] Real resume, experience and projects added from the resume.
+- [ ] Real profile photo and specific repository URLs await the owner’s files and information.
