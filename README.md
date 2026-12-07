@@ -6,17 +6,9 @@ This project was built with [Lovable](https://lovable.dev).
 
 A single-page portfolio for Ali Qasim Khundmiri Syed. Navigation scrolls to sections; project dialogs distinguish illustrative outlines from verified achievements. The contact form opens the visitor's email application and never claims delivery.
 
-### Static GitHub Pages deployment
+### GitHub Pages deployment
 
-The public home page is prerendered. Export a standalone folder including the portfolio visual:
-
-1. Install dependencies with `bun install` and run `bun run build`.
-2. Keep the development site running in another terminal with `bun run dev`.
-3. Run `bun scripts/export-pages.ts http://localhost:8080`. Outside Lovable, use the local address printed by the development server. An accessible published site origin also works.
-4. Deploy `dist/github-pages/` as a GitHub Pages artifact. Set Settings → Pages → Source to GitHub Actions; use `actions/upload-pages-artifact` with `path: dist/github-pages`, then `actions/deploy-pages` with `pages: write` and `id-token: write` permissions.
-5. Use the root-hosted repository `aliqasim54321.github.io` or a custom domain. A repository subpath such as `/portfolio/` needs additional asset/base-path configuration; this export targets the domain root.
-
-The export contains `.nojekyll`, the visual, scripts, styles, favicon and sample PDF. No server is required. Generated output lives under the ignored `dist/` directory.
+`.github/workflows/deploy.yml` installs with Bun, builds with `PAGES_BASE_PATH` set from the repository name (`/` for `<user>.github.io`, otherwise `/<repo>/`), runs `bun scripts/export-pages.ts` and deploys `dist/github-pages/` on every push to `main`. Images for the export live in `scripts/pages-assets/`. In the repository choose Settings → Pages → Source: GitHub Actions.
 
 ### Content to replace
 

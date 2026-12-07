@@ -35,4 +35,4 @@ use the editor.
 - Project descriptions are illustrative outlines until verified; repository controls show details when specific URLs are absent.
 - Use semantic midnight/cyan tokens and portfolio styles in `src/styles.css`; generated media is referenced through asset pointers.
 - Prerender only the public portfolio route with automatic discovery disabled, so the client output can be hosted statically.
-- `scripts/export-pages.ts` copies client output and resolves asset pointers into a standalone root-hosted folder under `dist/`, because GitHub Pages does not serve Lovable asset paths.
+- GitHub Pages: the workflow sets `PAGES_BASE_PATH` (vite `base`, router `basepath`); root-relative URLs in code go through `withBase()`, and `scripts/export-pages.ts` copies images from `scripts/pages-assets/` because Pages cannot serve Lovable asset paths. Replace both copies when an image changes.
