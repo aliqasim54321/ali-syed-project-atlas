@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portfolio conventions
+- Keep the portfolio as in-page sections on `/`; section navigation is anchor-based to preserve a single-page static export.
+- Store contact identity and client-safe message formatting in `src/lib/portfolio.ts`; the contact form opens an email draft and never claims delivery.
+- Project descriptions are illustrative outlines until verified; repository controls show details when specific URLs are absent.
+- Use semantic midnight/cyan tokens and portfolio styles in `src/styles.css`; generated media is referenced through asset pointers.
+- Prerender only the public portfolio route with automatic discovery disabled, so the client output can be hosted statically.
+- `scripts/export-pages.ts` copies client output and resolves asset pointers into a standalone root-hosted folder under `dist/`, because GitHub Pages does not serve Lovable asset paths.

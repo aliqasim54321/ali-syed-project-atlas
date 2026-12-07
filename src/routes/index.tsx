@@ -1,23 +1,104 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from '@tanstack/react-router';
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { ArrowDown, ArrowDownToLine, ArrowRight, ArrowUpRight, Bot, Check, ChevronRight, Code2, Copy, Crosshair, FileText, Fingerprint, Github, GraduationCap, Linkedin, LockKeyhole, Mail, MapPin, Menu, Network, Radar, Send, Shield, ShieldCheck, Terminal, UserRound, X } from 'lucide-react';
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { profile, prepareMessage } from '@/lib/portfolio';
+import orbitAsset from '@/assets/security-orbit.png.asset.json';
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
+export const Route = createFileRoute('/')({
+  head: () => ({ meta: [
+    { title: 'Ali Qasim Khundmiri Syed | Cybersecurity Operations Analyst' },
+    { name: 'description', content: 'Cybersecurity portfolio of Ali Qasim Khundmiri Syed in Toronto. Explore security operations, threat hunting, vulnerability management and identity security projects.' },
+    { property: 'og:title', content: 'Ali Qasim Khundmiri Syed | Security Operations' },
+    { property: 'og:description', content: 'A focused approach to threat detection, incident response and stronger security. Based in Toronto, Canada.' },
+    { property: 'og:type', content: 'website' },
+    { name: 'twitter:card', content: 'summary_large_image' },
+  ] }),
+  component: Portfolio,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+const navigation = ['Home', 'About', 'Skills', 'Experience', 'Projects', 'Education', 'Contact'];
+const skills = [
+  { icon: Radar, name: 'SIEM', items: ['Microsoft Sentinel', 'Splunk (Learning)'] },
+  { icon: ShieldCheck, name: 'EDR / XDR', items: ['Microsoft Defender for Endpoint', 'Microsoft Defender XDR', 'CrowdStrike Falcon (Learning)'] },
+  { icon: Crosshair, name: 'Threat Detection & Investigation', items: ['KQL', 'Log Analysis', 'Alert Triage', 'Incident Response', 'Threat Hunting', 'MITRE ATT&CK'] },
+  { icon: Shield, name: 'Vulnerability Management', items: ['Nessus', 'Vulnerability Assessment', 'Risk Prioritization', 'DISA STIG'] },
+  { icon: Fingerprint, name: 'Identity & Access Management', items: ['Microsoft Entra ID', 'Active Directory', 'RBAC', 'MFA', 'User Lifecycle Management'] },
+  { icon: Network, name: 'Networking & Security', items: ['TCP/IP', 'DNS', 'HTTP/HTTPS', 'Wireshark', 'Firewalls', 'IDS/IPS'] },
+  { icon: Code2, name: 'Scripting & Automation', items: ['PowerShell', 'Python', 'Bash'] },
+];
+const projects = [
+  { icon: Bot, category: 'SECURITY AUTOMATION', title: 'Agentic AI SOC Agent', description: 'Exploring how agentic AI can support security operations, streamline alert triage, and bring context to investigations.', tags: ['Python', 'Agentic AI', 'SOC'], details: ['Explore an analyst-assisted workflow for reviewing and enriching security alerts.', 'Design investigation summaries with human review before any response action.', 'Document evaluation criteria for accuracy, traceability and safe automation.'] },
+  { icon: ShieldCheck, category: 'VULNERABILITY MANAGEMENT', title: 'Vulnerability Management Program', description: 'A risk-first approach to identifying, prioritizing, and remediating vulnerabilities across a lab environment.', tags: ['Nessus', 'DISA STIG', 'Risk Analysis'], details: ['Define a repeatable vulnerability assessment and remediation workflow.', 'Prioritize findings by severity, exposure and business impact.', 'Track remediation and validate fixes with follow-up scans.'] },
+  { icon: Crosshair, category: 'THREAT HUNTING', title: 'Microsoft Defender XDR Threat Hunting', description: 'Investigating endpoint activity and developing KQL queries to uncover suspicious behavior and potential threats.', tags: ['Defender XDR', 'KQL', 'MITRE ATT&CK'], details: ['Build hypothesis-driven hunts using endpoint telemetry.', 'Investigate suspicious process, network and authentication activity.', 'Map detection ideas to MITRE ATT&CK and document investigation steps.'] },
+  { icon: Fingerprint, category: 'IDENTITY SECURITY', title: 'Active Directory & Entra ID IAM Lab', description: 'Exploring secure identity lifecycles, access controls, and authentication in a hybrid identity lab.', tags: ['Active Directory', 'Entra ID', 'RBAC', 'MFA'], details: ['Explore user provisioning, access changes and offboarding.', 'Apply least-privilege access with role-based controls.', 'Document authentication policies and identity security considerations.'] },
+];
+
+function SectionHeading({ number, label, title, text }: { number: string; label: string; title: string; text?: string }) {
+  return <div className="section-heading"><div className="eyebrow"><span>{number}</span><span className="eyebrow-line" />{label}</div><h2>{title}</h2>{text && <p>{text}</p>}</div>;
+}
+function ResumeLink({ children, secondary = false }: { children: ReactNode; secondary?: boolean }) {
+  return <a className={`button ${secondary ? 'button-outline' : 'button-primary'}`} href={`${import.meta.env.BASE_URL}downloads/ali-qasim-resume-placeholder.pdf`} download="Ali-Qasim-Resume-Placeholder.pdf"><ArrowDownToLine size={16} />{children}</a>;
+}
+
+function Portfolio() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [active, setActive] = useState('home');
+  const [hydrated, setHydrated] = useState(false);
+  const [project, setProject] = useState<(typeof projects)[number] | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [draft, setDraft] = useState('');
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    setHydrated(true);
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
+    }, { rootMargin: '-15% 0px -65% 0px' });
+    document.querySelectorAll('main section[id]').forEach(section => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+  function submitMessage(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const input = { name: String(data.get('name') ?? ''), email: String(data.get('email') ?? ''), subject: String(data.get('subject') ?? ''), message: String(data.get('message') ?? '') };
+    setDraft(prepareMessage(input));
+    setCopied(false);
+    if (profile.email) window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(input.subject)}&body=${encodeURIComponent(prepareMessage(input))}`;
+  }
+  return <div className="portfolio">
+    <a className="skip-link" href="#main">Skip to content</a>
+    <header className="site-header"><div className="header-inner">
+      <a href="#home" className="brand" aria-label="Ali Qasim — home"><span className="brand-icon"><Shield size={21} strokeWidth={1.6} /></span><span>AQ<span className="text-primary">.</span></span></a>
+      <nav className="desktop-nav" aria-label="Main navigation">{navigation.map(item => <a key={item} href={`#${item.toLowerCase()}`} className={active === item.toLowerCase() ? 'active' : ''}>{item}</a>)}</nav>
+      <a href="#contact" className="header-contact">Let’s connect <ArrowUpRight size={15} /></a>
+      <button className="mobile-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
+    </div>{menuOpen && <nav className="mobile-nav" aria-label="Mobile navigation">{navigation.map(item => <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenuOpen(false)}>{item}</a>)}</nav>}</header>
+    <main id="main">
+      <section id="home" className="hero section-shell">
+        <div className="hero-copy"><div className="status-chip"><span className="status-dot" /> CYBERSECURITY OPERATIONS</div>
+          <p className="hero-greeting">Hi, I’m Ali.</p><h1>Ali Qasim<br />Khundmiri <span className="text-primary">Syed<span className="name-dot">.</span></span></h1>
+          <div className="hero-title">Cybersecurity Operations Analyst <span>/</span> SOC Analyst</div>
+          <p className="hero-description">Turning signals into insight.<br />Focused on threat detection, incident response, and building a more secure digital world.</p>
+          <div className="hero-actions"><ResumeLink>Download Resume</ResumeLink><a href="#projects" className="button button-outline">View Projects <ArrowUpRight size={17} /></a></div>
+          <p className="resume-note">Sample resume · final version coming soon</p>
+          <div className="hero-meta"><span><MapPin size={14} />Toronto, Ontario, Canada</span><span className="meta-divider" /><a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn profile"><Linkedin size={17} /></a><button onClick={() => profile.github ? window.open(profile.github, '_blank', 'noopener,noreferrer') : setNotice('GitHub profile coming soon. In the meantime, connect with me on LinkedIn.')} aria-label="GitHub profile"><Github size={17} /></button></div>
+        </div>
+        <div className="hero-visual" aria-label="Abstract cybersecurity network visualization"><div className="visual-corners"><span /> <span /> <span /> <span /></div><img src={orbitAsset.url} alt="" className="orbit-image" width={1254} height={1254} fetchPriority="high" /><div className="visual-label"><span className="status-dot" /> SECURITY BY DESIGN</div><div className="visual-topline"><span>SEC_OPS / 01</span><Crosshair size={14} /></div><div className="floating-badge badge-detect"><Radar size={19} /><div><strong>Threat detection</strong><span>See beyond the signal</span></div></div><div className="floating-badge badge-defend"><ShieldCheck size={19} /><div><strong>Proactive defense</strong><span>Investigate. Respond. Improve.</span></div></div><div className="visual-bottomline"><span>43.6532° N / TORONTO</span><span className="signal-bars">▂ ▄ ▆ █</span></div></div>
+        <a href="#about" className="scroll-hint"><span>SCROLL TO EXPLORE</span><ArrowDown size={15} /></a>
+      </section>
+      <div className="expertise-strip"><div className="section-shell"><span><Radar />Threat Detection</span><span><ShieldCheck />Incident Response</span><span><LockKeyhole />Vulnerability Management</span><span><Fingerprint />Identity & Access</span></div></div>
+      <section id="about" className="section-shell content-section about-section"><SectionHeading number="01" label="ABOUT ME" title="Curiosity driven. Security focused." /><div className="about-layout"><div className="about-copy"><p className="lead-text">A technical foundation.<br /><span className="text-muted-foreground">An investigative mindset.</span></p><p>With a background in IT, network security, and web development, I bring a well-rounded perspective to cybersecurity operations. My focus is understanding how systems work—and how to protect them when something doesn’t look right.</p><p>I’m developing hands-on expertise in threat monitoring, incident investigation, vulnerability management, and identity and access management. From connecting the dots in security logs to prioritizing risk, I approach each challenge with curiosity, structure, and attention to detail.</p><a href="#skills" className="text-link">Explore my technical toolkit <ArrowRight size={16} /></a></div><div className="analyst-card"><div className="analyst-card-top"><span className="mono">ANALYST PROFILE</span><span className="tiny-chip">TORONTO, CA</span></div><div className="profile-placeholder"><UserRound size={47} strokeWidth={1} /><span>PROFILE PHOTO COMING SOON</span></div><div className="profile-caption"><strong>Ali Qasim Khundmiri Syed</strong><span>Security Operations · Threat Investigation</span></div><div className="profile-focus"><Terminal size={15} /><span>Always learning. Always investigating.</span></div></div></div></section>
+      <section id="skills" className="skills-section"><div className="section-shell content-section"><SectionHeading number="02" label="TECHNICAL TOOLKIT" title="The tools behind the investigation." text="A practical, evolving toolkit for detection, defense, and secure operations." /><div className="skills-grid">{skills.map(({ icon: Icon, name, items }, index) => <article key={name} className={`skill-card ${index === 6 ? 'scripting-card' : ''}`}><div className="skill-heading"><Icon size={21} /><h3>{name}</h3></div><div className="skill-tags">{items.map(item => <span key={item} className={item.includes('Learning') ? 'learning-tag' : ''}>{item}</span>)}</div></article>)}</div><p className="skills-footnote"><span className="status-dot" /> Continuously building depth through hands-on labs and applied learning.</p></div></section>
+      <section id="experience" className="section-shell content-section"><SectionHeading number="03" label="PROFESSIONAL EXPERIENCE" title="Experience with purpose." text="Connecting technical knowledge with a thoughtful approach to security operations." /><div className="experience-placeholder"><div className="timeline-dot" /><span className="mono text-primary">EXPERIENCE DETAILS PENDING</span><h3>My professional journey</h3><p>Verified roles, organizations, dates, responsibilities, and achievements will be added here. No employment history has been assumed.</p><div className="placeholder-fields"><span>Role & organization</span><span>Dates & responsibilities</span><span>Key achievements</span></div></div></section>
+      <section id="projects" className="projects-section"><div className="section-shell content-section"><div className="section-header-row"><SectionHeading number="04" label="SELECTED PROJECTS" title="From theory to real-world defense." text="Security-focused explorations in automation, investigation, and risk reduction." /><span className="mono project-count">04 / PROJECTS</span></div><div className="projects-grid">{projects.map((item, index) => <article className="project-card" key={item.title}><div className="project-top"><span className="project-icon"><item.icon size={25} strokeWidth={1.5} /></span><span className="mono">0{index + 1}</span></div><span className="project-category">{item.category}</span><h3>{item.title}</h3><p>{item.description}</p><div className="skill-tags">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div><div className="project-card-bottom"><button onClick={() => setProject(item)}>Explore project <ArrowUpRight size={16} /></button><button className="repo-button" onClick={() => setProject(item)} aria-label={`GitHub repository information for ${item.title}`}><Github size={18} /></button></div></article>)}</div><p className="projects-note">Project outlines are illustrative. Verified outcomes and repository links will be added as documentation is provided.</p></div></section>
+      <section id="education" className="section-shell content-section"><SectionHeading number="05" label="EDUCATION & CERTIFICATIONS" title="Built on a strong foundation." text="Combining development, networking, and security knowledge—with learning that never stops." /><div className="education-grid"><article className="education-card"><GraduationCap size={25} /><div><span className="mono">HUMBER COLLEGE</span><h3>Full-Stack Web Development</h3><p>A foundation in applications, systems, and how technology connects.</p></div></article><article className="education-card"><GraduationCap size={25} /><div><span className="mono">CONESTOGA COLLEGE</span><h3>IT Network Security</h3><p>Focused on networking fundamentals and secure infrastructure.</p></div></article><article className="education-card"><ShieldCheck size={25} /><div><span className="tiny-chip">IN PROGRESS</span><h3>CompTIA Security+</h3><p>Building a comprehensive foundation in cybersecurity principles.</p></div></article><article className="education-card"><Network size={25} /><div><span className="mono">PROFESSIONAL TRAINING</span><h3>Cisco CCNA Training</h3><p>Developing networking, connectivity, and infrastructure knowledge.</p></div></article></div></section>
+      <section className="section-shell resume-section" aria-label="Resume"><div className="resume-panel"><span className="resume-icon"><FileText size={32} strokeWidth={1.5} /></span><div><h2>The full picture, in one document.</h2><p>Explore my background, technical skills, and security focus.</p><span className="resume-note">Clearly marked placeholder PDF · actual resume pending</span></div><ResumeLink>Download Resume</ResumeLink></div></section>
+      <section id="contact" className="section-shell content-section contact-section"><SectionHeading number="06" label="GET IN TOUCH" title="Let’s make a connection." /><div className="contact-layout"><div className="contact-copy"><p>Have an opportunity, a security challenge, or a shared interest in cybersecurity? I’d be glad to connect.</p><div className="contact-detail"><MapPin size={20} /><div><span>BASED IN</span><strong>Toronto, Ontario, Canada</strong></div></div><a className="contact-detail" href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={20} /><div><span>LINKEDIN</span><strong>Connect with me <ArrowUpRight size={14} /></strong></div></a><div className="contact-detail"><Mail size={20} /><div><span>EMAIL</span><strong>{profile.email || 'Email address coming soon'}</strong></div></div><button className="contact-detail" onClick={() => profile.github ? window.open(profile.github, '_blank', 'noopener,noreferrer') : setNotice('My GitHub profile link has not been provided yet. Please connect through LinkedIn.')}><Github size={20} /><div><span>GITHUB</span><strong>{profile.github || 'Profile link coming soon'} <ArrowUpRight size={14} /></strong></div></button></div>
+        <form className="contact-form" onSubmit={submitMessage}><div className="form-row"><label>Your name<input name="name" placeholder="Jane Smith" autoComplete="name" required maxLength={120} /></label><label>Email address<input name="email" type="email" placeholder="jane@example.com" autoComplete="email" required maxLength={254} /></label></div><label>Subject<input name="subject" placeholder="Let’s talk about an opportunity" required maxLength={200} /></label><label>Message<textarea name="message" placeholder="Tell me a little about what you have in mind..." required rows={5} maxLength={5000} /></label><button type="submit" className="button button-primary">{profile.email ? 'Open email draft' : 'Prepare message'}<Send size={16} /></button><p className="form-note">{profile.email ? 'Opens your email app. Review and send your message there.' : 'Email is not connected yet. Prepare and copy your message to send through LinkedIn.'}</p>{draft && <div className="draft-result" role="status"><strong>Message prepared—not sent.</strong><p>{profile.email ? 'Review your draft in your email app.' : 'Copy your message and share it with me on LinkedIn.'}</p><button type="button" className="text-link" onClick={async () => { try { await navigator.clipboard.writeText(draft); setCopied(true); } catch { setNotice('Your browser could not copy the message. You can select and copy the prepared text below.'); } }}>{copied ? <Check size={15} /> : <Copy size={15} />}{copied ? 'Copied to clipboard' : 'Copy message'}</button><pre>{draft}</pre></div>}</form></div></section>
+    </main>
+    <footer className="site-footer"><div className="section-shell"><div><a href="#home" className="brand"><span className="brand-icon"><Shield size={19} /></span><span>AQ<span className="text-primary">.</span></span></a><p>Detect with purpose. Defend with precision.</p></div><span className="copyright">© 2026 Ali Qasim Khundmiri Syed</span><div className="footer-social"><a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={18} /></a><button aria-label="GitHub" onClick={() => profile.github ? window.open(profile.github, '_blank', 'noopener,noreferrer') : setNotice('GitHub profile coming soon. Connect with me on LinkedIn.')}><Github size={18} /></button><a href="#home" aria-label="Back to top"><ArrowUpRight size={18} /></a></div></div></footer>
+    <Dialog open={Boolean(project)} onOpenChange={open => !open && setProject(null)}><DialogContent className="portfolio-dialog">{project && <><span className="eyebrow">{project.category}</span><DialogTitle>{project.title}</DialogTitle><DialogDescription>{project.description}</DialogDescription><div className="dialog-disclaimer">PROJECT OUTLINE · DETAILS AWAITING VERIFICATION</div><h4>Planned focus & deliverables</h4><ul>{project.details.map(detail => <li key={detail}><ChevronRight size={15} />{detail}</li>)}</ul><div className="skill-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div><p className="repo-pending"><Github size={17} />GitHub repository URL coming soon</p></>}</DialogContent></Dialog>
+    <Dialog open={Boolean(notice)} onOpenChange={open => !open && setNotice(null)}><DialogContent className="portfolio-dialog"><DialogTitle>Let’s stay connected</DialogTitle><DialogDescription>{notice}</DialogDescription><a className="button button-primary" href={profile.linkedin} target="_blank" rel="noreferrer">Connect on LinkedIn <ArrowUpRight size={16} /></a></DialogContent></Dialog>
+    {hydrated && <span className="sr-only" data-testid="portfolio-ready">Portfolio ready</span>}
+  </div>;
 }
