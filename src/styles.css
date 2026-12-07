@@ -261,6 +261,8 @@ h2 { font-size: 31px; font-weight: 550; line-height: 1.25; letter-spacing: -1px;
 .profile-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; height: 148px; color: var(--muted-foreground); }
 .profile-placeholder svg { padding: 11px; width: 76px; height: 76px; border: 1px solid var(--border); border-radius: 50%; color: var(--primary); background: color-mix(in oklch, var(--primary) 3%, transparent); }
 .profile-placeholder span { font-family: var(--font-mono); font-size: 7px; letter-spacing: 1.1px; }
+.profile-photo { margin-top: 15px; aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid var(--border); border-radius: 6px; background: color-mix(in oklch, var(--primary) 4%, transparent); }
+.profile-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
 .profile-caption { text-align: center; }
 .profile-caption strong { font-size: 13px; font-weight: 500; display: block; }
 .profile-caption > span { font-size: 9px; color: var(--muted-foreground); display: block; margin-top: 6px; }

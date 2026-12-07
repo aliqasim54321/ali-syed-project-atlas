@@ -4,4 +4,5 @@
 - [x] Check desktop, mobile, navigation and downloads.
 - [x] Connect the supplied email and GitHub profile.
 - [x] Real resume, experience and projects added from the resume.
-- [ ] Real profile photo awaits the owner’s file.
+- [x] Real profile photo added from the owner’s file.
+- [x] About section rewritten with the owner’s own copy.

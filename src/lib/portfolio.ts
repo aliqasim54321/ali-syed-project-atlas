@@ -7,6 +7,14 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/aliqasim54321/',
 };
 
+export const aboutParagraphs = [
+  'Cyber Security Analyst with 3 years of hands-on experience in SOC operations, SIEM monitoring, incident response, threat detection, vulnerability management, and enterprise network security.',
+  'Proficient in Microsoft Sentinel, Splunk, IBM QRadar, Microsoft Defender for Endpoint & XDR, and CrowdStrike Falcon, with expertise in KQL, SPL, MITRE ATT&CK, IOC analysis, and SIEM detection tuning. Experienced in vulnerability assessments using Nessus, Qualys, and Tenable, including CVE/CVSS-based risk prioritization, remediation tracking, and security control validation.',
+  'Skilled in TCP/IP, DNS, firewalls, IDS/IPS, Wireshark, AWS GuardDuty, CloudTrail, Security Hub, and Microsoft Defender for Cloud. Knowledgeable in IAM and GRC, including Microsoft Entra ID, Active Directory, MFA, RBAC, Conditional Access, NIST CSF, ISO 27001, SOC 2, PCI DSS, and CIS Controls.',
+  'Proficient in Python, PowerShell, Bash, and Azure Logic Apps for security automation and reporting. Contributed to a reported 40% improvement in operational efficiency and 30% reduction in identified vulnerabilities through security process improvements, automation, and remediation activities.',
+  'Strong analytical, problem-solving, stakeholder communication, incident reporting, prioritization, and cross-functional collaboration skills.',
+];
+
 export type Project = {
   icon: typeof Bot;
   category: string;
