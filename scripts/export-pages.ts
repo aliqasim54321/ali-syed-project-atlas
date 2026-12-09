@@ -8,7 +8,7 @@ import profileAsset from '../src/assets/profile-photo.jpeg.asset.json';
 const assets = [orbitAsset, profileAsset];
 const output = path.resolve('dist/github-pages');
 await rm(output, { recursive: true, force: true });
-await cp('.output/public', output, { recursive: true });
+await cp('dist/client', output, { recursive: true });
 for (const asset of assets) {
   const target = path.join(output, asset.url.slice(1));
   await mkdir(path.dirname(target), { recursive: true });
