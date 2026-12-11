@@ -1,7 +1,7 @@
 import { cp, mkdir, writeFile, copyFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 import orbitAsset from '../src/assets/security-orbit.png.asset.json';
-import profileAsset from '../src/assets/profile-photo.jpeg.asset.json';
+import profileAsset from '../src/assets/profile-photo.png.asset.json';
 
 // Run after `bun run build`. Copies the static client output and the portfolio images
 // (kept in scripts/pages-assets/, since GitHub Pages cannot serve Lovable asset URLs).
